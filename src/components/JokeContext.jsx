@@ -6,6 +6,7 @@ const JokeContext = createContext();
 function JokeProvider({ children }) {
   const [state, dispatch] = useReducer(jokeReducer, initialState);
 
+  // fetch from Chuck Norris API
   const fetchJoke = async () => {
     dispatch({ type: "FETCH_START" });
     try {

@@ -4,7 +4,7 @@ const initialState = {
   error: null,
 };
 
-// useReducer to replace fetchJoke
+// useReducer for fetch cases
 function jokeReducer(state, action) {
   switch (action.type) {
     case "FETCH_START":

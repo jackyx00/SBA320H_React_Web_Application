@@ -1,7 +1,6 @@
-import { useState } from "react";
-import { JokeProvider, useJoke } from "./components/JokeContext";
+import { JokeProvider } from "./components/JokeContext";
 import Joke from "./components/Joke"
-// import "./App.css";
+import "./App.css";
 
 function App() {
 
