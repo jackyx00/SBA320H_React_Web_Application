@@ -1,13 +1,32 @@
-import { createContext, useReducer } from 'react'
-import { initialState, jokeReducer } from './JokeReducer';
+import { createContext, useReducer } from "react";
+import { initialState, jokeReducer } from "./JokeReducer";
 
 const JokeContext = createContext();
 
 function JokeProvider() {
-    const [state, dispatch] = useReducer(jokeReducer, initialState)
-}
+  const [state, dispatch] = useReducer(jokeReducer, initialState);
+
+  const fetchJoke = async () => {
+    dispatch({ type: "FETCH_START" });
+    try {
+      const res = await fetch("https://api.chucknorris.io/jokes/random");
+      const data = await res.json();
+      dispatch({ type: "FETCH_SUCCESS", payload: data.value });
+    } catch (error) {
+      dispatch({
+        type: "FETCH_ERROR",
+        payload: "Failed to fetch a joke. Please try again.",
+      });
+    }
+  };
 
   // fetch once
-//   useEffect(() => {
-//     fetchJoke();
-//   }, []);
+  useEffect(() => {
+    fetchJoke();
+  }, []);
+
+  return (
+    <JokeContext.Provider value={{ state, fetchJoke }}>
+    </JokeContext.Provider>
+  );
+}
