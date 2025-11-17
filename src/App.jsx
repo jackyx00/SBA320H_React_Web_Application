@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 // import "./App.css";
 
 function App() {
@@ -10,7 +10,7 @@ function App() {
       setLoading(true);
       const res = await fetch("https://api.chucknorris.io/jokes/random");
       const data = await res.json();
-      console.log(data)
+      console.log(data);
       setJoke(data.value);
     } catch (error) {
       console.error("Error fetching joke:", error);
@@ -20,13 +20,15 @@ function App() {
     }
   };
 
-  // fetchJoke();
+  useEffect(() => {
+    fetchJoke();
+  }, []);
 
   return (
-  <>
-  <h1>Chuck Norris Jokes</h1>
-  <p>{joke}</p>
-  </>
+    <>
+      <h1>Chuck Norris Jokes</h1>
+      <p>{joke}</p>
+    </>
   );
 }
 
