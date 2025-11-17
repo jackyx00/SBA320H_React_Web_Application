@@ -1,5 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, createContext } from "react";
 // import "./App.css";
+
+const JokeContext = createContext();
 
 function App() {
   const [joke, setJoke] = useState("");
@@ -20,6 +22,7 @@ function App() {
     }
   };
 
+  // fetch once
   useEffect(() => {
     fetchJoke();
   }, []);
