@@ -34,7 +34,7 @@ function JokeProvider({ children }) {
 }
 
 // Create a custom hook for useContext
-const useJoke = () => {
+function useJoke() {
   const context = useContext(JokeContext);
   if (context === undefined) {
     throw new Error("useJoke must be used within a JokeProvider");
