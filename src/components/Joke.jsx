@@ -10,7 +10,7 @@ export default function Joke() {
       <h1>Chuck Norris Jokes</h1>
       {loading && <p>Loading...</p>}
       {error && <p>{error}</p>}
-      {!loading && !error && <p>{joke}</p>}
+      {!loading && !error && <p className="joke-text">{joke}</p>}
 
       <button onClick={fetchJoke}>
         {loading ? "Loading..." : "Get Another Joke"}
