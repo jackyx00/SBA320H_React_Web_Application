@@ -1,11 +1,11 @@
-export const initialState = {
+const initialState = {
   joke: "",
   loading: false,
   error: null,
 };
 
 // useReducer to replace fetchJoke
-export function jokeReducer(state, action) {
+function jokeReducer(state, action) {
   switch (action.type) {
     case "FETCH_START":
       return { ...state, loading: true, error: null };
@@ -20,3 +20,5 @@ export function jokeReducer(state, action) {
       return state;
   }
 }
+
+export { initialState, jokeReducer }
