@@ -1,18 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { JokeProvider, useJoke } from "./components/JokeContext";
+import Joke from "./components/Joke"
 // import "./App.css";
 
-
 function App() {
-  
+
   return (
-    <>
-      <h1>Chuck Norris Jokes</h1>
-
-      {/* To load joke with button */}
-      {/* <button onClick={fetchJoke}></button>
-
-      <p>{joke}</p> */}
-    </>
+    <JokeProvider>
+      <Joke />
+    </JokeProvider>
   );
 }
 

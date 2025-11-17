@@ -1,9 +1,9 @@
-import { createContext, useReducer } from "react";
+import { createContext, useReducer, useContext, useEffect } from "react";
 import { initialState, jokeReducer } from "./JokeReducer";
 
 const JokeContext = createContext();
 
-function JokeProvider() {
+function JokeProvider({ children }) {
   const [state, dispatch] = useReducer(jokeReducer, initialState);
 
   const fetchJoke = async () => {
@@ -27,6 +27,18 @@ function JokeProvider() {
 
   return (
     <JokeContext.Provider value={{ state, fetchJoke }}>
+      {children}
     </JokeContext.Provider>
   );
 }
+
+// Create a custom hook for useContext
+const useJoke = () => {
+  const context = useContext(JokeContext);
+  if (context === undefined) {
+    throw new Error("useJoke must be used within a JokeProvider");
+  }
+  return context;
+};
+
+export { JokeProvider, useJoke };
