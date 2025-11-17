@@ -6,7 +6,7 @@ const JokeContext = createContext();
 function JokeProvider({ children }) {
   const [state, dispatch] = useReducer(jokeReducer, initialState);
 
-  // fetch from Chuck Norris API
+  // fetch from Chuck Norris Jokes API, replacing the need of useState for API fetch
   const fetchJoke = async () => {
     dispatch({ type: "FETCH_START" });
     try {
@@ -21,7 +21,7 @@ function JokeProvider({ children }) {
     }
   };
 
-  // fetch once
+  // fetch once when mounted
   useEffect(() => {
     fetchJoke();
   }, []);
