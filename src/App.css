@@ -11,3 +11,22 @@ body {
   box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
   text-align: center;
 }
+
+p {
+    font-size: larger;
+}
+
+button {
+  padding: 12px 20px;
+  background: orangered;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: orange;
+}
